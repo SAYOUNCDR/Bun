@@ -1,0 +1,10 @@
+model ApiKey {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  projectId String
+  revoked   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  project Project      @relation(fields: [projectId], references: [id])
+  logs    RequestLog[]
+}

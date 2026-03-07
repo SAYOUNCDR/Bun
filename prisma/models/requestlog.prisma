@@ -1,0 +1,8 @@
+model RequestLog {
+  id        String   @id @default(uuid())
+  apiKeyId  String
+  endpoint  String
+  createdAt DateTime @default(now())
+
+  apiKey ApiKey @relation(fields: [apiKeyId], references: [id])
+}
