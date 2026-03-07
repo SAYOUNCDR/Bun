@@ -44,6 +44,25 @@ await Bun.write(copyFilePath, file);
 
 
 // 4. Reading file metadata
-console.log(file.name); 
+console.log(file.name);
 console.log(file.size);
 console.log(file.type);
+
+
+// 5. Streaming large files
+
+/*
+
+video streaming
+file uploads
+log processing
+
+*/
+const largeFilePath = path.join(import.meta.dir, "large.txt");
+const largeFile = Bun.file(largeFilePath);
+
+const stream = largeFile.stream();
+
+for await (const chunk of stream) {
+    console.log(chunk);
+}
