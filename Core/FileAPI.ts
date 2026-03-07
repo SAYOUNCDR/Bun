@@ -66,3 +66,11 @@ const stream = largeFile.stream();
 for await (const chunk of stream) {
     console.log(chunk);
 }
+
+
+// Extra - File Exist Check
+if(await file.exists()) {
+    console.log("File exists!");
+} else {
+    console.log("File does not exist.");
+}
