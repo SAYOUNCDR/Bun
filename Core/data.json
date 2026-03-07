@@ -1,0 +1,9 @@
+{
+    "name": "Basic",
+    "version": "1.0.0",
+    "description": "A basic example of a Bun package.",
+    "main": "Basic.ts",
+    "scripts": {
+        "start": "bun Basic.ts"
+    }
+}
