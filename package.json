@@ -1,15 +1,23 @@
 {
-  "name": "Bun",
+  "name": "elysia-prisma-api-managemetent",
   "version": "1.0.50",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "bun run --watch src/index.ts"
+    "dev": "bun run --watch src/index.ts",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate dev --name init"
   },
   "dependencies": {
-    "elysia": "latest"
+    "@prisma/adapter-pg": "^7.4.2",
+    "@prisma/client": "^7.4.2",
+    "dotenv": "^17.3.1",
+    "elysia": "latest",
+    "pg": "^8.20.0"
   },
   "devDependencies": {
-    "bun-types": "latest"
+    "@types/pg": "^8.18.0",
+    "bun-types": "latest",
+    "prisma": "^7.4.2"
   },
   "module": "src/index.js"
 }
